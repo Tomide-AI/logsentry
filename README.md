@@ -51,6 +51,8 @@ python -m logsentry.cli /var/log/auth.log --year 2026
 
 ## Example output
 
+![LogSentry HTML report](docs/report-screenshot.png)
+
 Run on the included sample log (see `docs/sample_output.txt` and `docs/sample_report.html`):
 
 ```
