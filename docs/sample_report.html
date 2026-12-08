@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LogSentry report</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;margin:2rem auto;max-width:1000px;color:#1f2937;padding:0 1rem}
+h1{margin-bottom:0} .sub{color:#6b7280;margin-top:.25rem}
+.cards{display:flex;gap:1rem;margin:1.5rem 0;flex-wrap:wrap}
+.card{background:#f3f4f6;border-radius:8px;padding:1rem 1.5rem} .card b{display:block;font-size:1.6rem}
+table{border-collapse:collapse;width:100%;margin-bottom:2rem}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid #e5e7eb;font-size:.9rem}
+th{background:#111827;color:#fff}
+tr.critical td:first-child{background:#fecaca;font-weight:700} tr.high td:first-child{background:#fed7aa;font-weight:700}
+tr.medium td:first-child{background:#fef08a} tr.low td:first-child{background:#bbf7d0}
+.two{display:flex;gap:2rem;flex-wrap:wrap} .two>div{flex:1;min-width:260px}
+</style></head><body>
+<h1>LogSentry report</h1><p class="sub">SSH authentication log analysis</p>
+<div class="cards">
+<div class="card"><b>90</b>events</div>
+<div class="card"><b>82</b>failed logins</div>
+<div class="card"><b>5</b>findings</div>
+</div>
+<h2>Findings</h2>
+<table><tr><th>Severity</th><th>Type</th><th>IP</th><th>User(s)</th><th>Count</th><th>First seen</th><th>Detail</th></tr>
+<tr class='critical'><td>Critical</td><td>Possible compromise</td><td>203.0.113.99</td><td>deploy</td><td>12</td><td>2026-12-08 14:02:00</td><td>Login succeeded as &#x27;deploy&#x27; right after 12 failures from the same IP</td></tr>
+<tr class='high'><td>High</td><td>Brute force</td><td>203.0.113.45</td><td>admin, oracle, postgres, root, test...</td><td>60</td><td>2026-12-08 02:14:00</td><td>60 failed logins within 10 min; 7 different usernames tried</td></tr>
+<tr class='medium'><td>Medium</td><td>Slow attack</td><td>198.51.100.23</td><td>admin</td><td>8</td><td>2026-12-08 01:00:00</td><td>8 failed logins spread over 2.3 hours</td></tr>
+<tr class='medium'><td>Medium</td><td>Brute force</td><td>203.0.113.99</td><td>deploy</td><td>12</td><td>2026-12-08 14:02:00</td><td>12 failed logins within 10 min; 1 different usernames tried</td></tr>
+<tr class='low'><td>Low</td><td>Off-hours login</td><td>192.168.1.25</td><td>amaka</td><td>1</td><td>2026-12-08 03:12:00</td><td>Successful login at 03:12, outside 06:00-22:00</td></tr></table>
+<div class="two"><div><h2>Top attacking IPs</h2><table><tr><th>IP</th><th>Failed</th></tr><tr><td>203.0.113.45</td><td>60</td></tr><tr><td>203.0.113.99</td><td>12</td></tr><tr><td>198.51.100.23</td><td>8</td></tr><tr><td>192.168.1.12</td><td>2</td></tr></table></div>
+<div><h2>Most-tried usernames</h2><table><tr><th>Username</th><th>Failed</th></tr><tr><td>admin</td><td>17</td></tr><tr><td>postgres</td><td>14</td></tr><tr><td>deploy</td><td>12</td></tr><tr><td>ubuntu</td><td>9</td></tr><tr><td>root</td><td>8</td></tr></table></div></div>
+<h2>Suggested firewall rules</h2><p>Review carefully before running. Never block your own IP address.</p><ul><li><code>sudo ufw deny from 203.0.113.99</code></li><li><code>sudo ufw deny from 203.0.113.45</code></li><li><code>sudo ufw deny from 198.51.100.23</code></li></ul>
+</body></html>

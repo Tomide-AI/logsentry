@@ -1,0 +1,32 @@
+LogSentry report
+========================================
+Login events analysed : 90
+Failed logins         : 82
+Successful logins     : 8
+Unique source IPs     : 10
+
+Top attacking IPs (failed logins):
+  203.0.113.45       60
+  203.0.113.99       12
+  198.51.100.23      8
+  192.168.1.12       2
+
+Most-tried usernames:
+  admin              17
+  postgres           14
+  deploy             12
+  ubuntu             9
+  root               8
+
+Findings: 5
+  [CRITICAL] Possible compromise: 203.0.113.99 (deploy) - Login succeeded as 'deploy' right after 12 failures from the same IP
+  [HIGH    ] Brute force: 203.0.113.45 (admin, oracle, postgres, root, test...) - 60 failed logins within 10 min; 7 different usernames tried
+  [MEDIUM  ] Slow attack: 198.51.100.23 (admin) - 8 failed logins spread over 2.3 hours
+  [MEDIUM  ] Brute force: 203.0.113.99 (deploy) - 12 failed logins within 10 min; 1 different usernames tried
+  [LOW     ] Off-hours login: 192.168.1.25 (amaka) - Successful login at 03:12, outside 06:00-22:00
+
+Suggested firewall rules (review carefully before running):
+  sudo ufw deny from 203.0.113.99
+  sudo ufw deny from 203.0.113.45
+  sudo ufw deny from 198.51.100.23
+HTML report written to docs/sample_report.html
